@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import {  m, useMotionValue, useSpring } from "framer-motion";
 
 /** Fade and rise on scroll into view. */
 export function Reveal({
@@ -16,7 +16,7 @@ export function Reveal({
   y?: number;
 }) {
   return (
-    <motion.div
+    <m.div
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -24,7 +24,7 @@ export function Reveal({
       transition={{ delay, duration: 1.1 }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -35,12 +35,14 @@ export function MaskLines({
   start = true,
   delay = 0,
   inView = false,
+  duration = 1.2,
 }: {
   lines: string[];
   className?: string;
   start?: boolean;
   delay?: number;
   inView?: boolean;
+  duration?: number;
 }) {
   const anim = inView
     ? { whileInView: { y: "0%" }, viewport: { once: true, margin: "-10% 0px" } }
@@ -49,14 +51,14 @@ export function MaskLines({
     <span className={className} style={{ display: "block" }}>
       {lines.map((l, i) => (
         <span key={i} style={{ display: "block", overflow: "hidden", paddingBottom: "0.12em", marginBottom: "-0.12em" }}>
-          <motion.span
+          <m.span
             style={{ display: "block" }}
             initial={{ y: "110%" }}
             {...anim}
-            transition={{ delay: delay + i * 0.12, duration: 1.2 }}
+            transition={{ delay: delay + i * 0.1, duration }}
           >
             {l}
-          </motion.span>
+          </m.span>
         </span>
       ))}
     </span>
@@ -69,7 +71,7 @@ export function Magnetic({ children, className }: { children: React.ReactNode; c
   const x = useSpring(useMotionValue(0), { stiffness: 200, damping: 18 });
   const y = useSpring(useMotionValue(0), { stiffness: 200, damping: 18 });
   return (
-    <motion.div
+    <m.div
       ref={ref}
       className={className}
       style={{ x, y, display: "inline-block" }}
@@ -85,7 +87,7 @@ export function Magnetic({ children, className }: { children: React.ReactNode; c
       }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 

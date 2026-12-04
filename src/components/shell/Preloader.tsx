@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence,  m } from "framer-motion";
 import { site } from "../../../content/site";
 
 declare global {
@@ -38,7 +38,7 @@ export default function Preloader() {
       window.__nmReady = true;
       window.dispatchEvent(new Event("nm:ready"));
     };
-    const t = setTimeout(done, 1000);
+    const t = setTimeout(done, 700);
     // (overlay appears on the next tick; total time stays about 1s)
     const skip = () => {
       clearTimeout(t);
@@ -57,20 +57,20 @@ export default function Preloader() {
   return (
     <AnimatePresence>
       {show && (
-        <motion.div
+        <m.div
           aria-hidden
           className="fixed inset-0 z-[400] flex items-center justify-center bg-bg"
           exit={{ y: "-100%", transition: { duration: 0.8 } }}
         >
-          <motion.span
+          <m.span
             initial={{ opacity: 0, letterSpacing: "0.5em" }}
             animate={{ opacity: 1, letterSpacing: "0.12em" }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6 }}
             className="display text-6xl text-fg"
           >
             {site.initials}
-          </motion.span>
-        </motion.div>
+          </m.span>
+        </m.div>
       )}
     </AnimatePresence>
   );

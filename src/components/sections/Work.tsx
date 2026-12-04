@@ -2,22 +2,24 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { projects } from "../../../content/projects";
 import { work } from "../../../content/site";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { DeviceFrame } from "@/components/ui/DeviceFrame";
 import { T } from "@/components/ui/Todo";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function Work() {
   const pin = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const mm = gsap.matchMedia();
+    let revert: (() => void) | undefined;
+    let cancelled = false;
+    (async () => {
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+      if (cancelled) return;
+      gsap.registerPlugin(ScrollTrigger);
+      const mm = gsap.matchMedia();
     mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       const t = track.current!;
       const dist = () => Math.max(0, t.scrollWidth - window.innerWidth);
@@ -42,7 +44,12 @@ export default function Work() {
         });
       });
     });
-    return () => mm.revert();
+      revert = () => mm.revert();
+    })();
+    return () => {
+      cancelled = true;
+      revert?.();
+    };
   }, []);
 
   return (

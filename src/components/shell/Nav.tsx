@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import {  m } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { nav, site } from "../../../content/site";
 import { useIST } from "@/lib/useIST";
@@ -32,7 +32,7 @@ export default function Nav() {
   };
 
   return (
-    <motion.header
+    <m.header
       className="fixed inset-x-0 top-4 z-[100] flex justify-center px-3"
       animate={{ y: hidden ? -96 : 0 }}
       transition={{ duration: 0.7 }}
@@ -41,7 +41,7 @@ export default function Nav() {
         aria-label="Primary"
         className="flex max-w-full items-center gap-1 rounded-full border border-line bg-bg/70 py-1.5 pl-5 pr-1.5 backdrop-blur-xl"
       >
-        <a href={`${base}#top`} className="display mr-3 text-2xl leading-none" aria-label="Back to top">
+        <a href={`${base}#top`} className="display mr-3 text-2xl leading-none" aria-label="NM, back to top">
           {site.initials}
         </a>
         <ul className="hidden items-center md:flex">
@@ -53,7 +53,7 @@ export default function Nav() {
             </li>
           ))}
         </ul>
-        <span className="label mx-2 hidden items-center gap-2 lg:flex" aria-label="Local time in Gurgaon">
+        <span className="label mx-2 hidden items-center gap-2 lg:flex">
           <span className="dot" aria-hidden />
           <span className="min-w-[4.5ch]">{time || "--:--"}</span> IST
         </span>
@@ -74,6 +74,6 @@ export default function Nav() {
           Let&apos;s talk
         </a>
       </nav>
-    </motion.header>
+    </m.header>
   );
 }
