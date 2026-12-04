@@ -1,17 +1,14 @@
-import dynamic from "next/dynamic";
 import Nav from "@/components/shell/Nav";
 import Hero from "@/components/sections/Hero";
 import Build from "@/components/sections/Build";
 import Work from "@/components/sections/Work";
 import Footer from "@/components/sections/Footer";
-
-// Below-the-fold sections load lazily (still server-rendered for SEO).
-const Proof = dynamic(() => import("@/components/sections/Proof"));
-const Process = dynamic(() => import("@/components/sections/Process"));
-const Skills = dynamic(() => import("@/components/sections/Skills"));
-const Voices = dynamic(() => import("@/components/sections/Voices"));
-const About = dynamic(() => import("@/components/sections/About"));
-const Contact = dynamic(() => import("@/components/sections/Contact"));
+import Proof from "@/components/sections/Proof";
+import Process from "@/components/sections/Process";
+import Skills from "@/components/sections/Skills";
+import Voices from "@/components/sections/Voices";
+import About from "@/components/sections/About";
+import Contact from "@/components/sections/Contact";
 
 export default function Home() {
   return (

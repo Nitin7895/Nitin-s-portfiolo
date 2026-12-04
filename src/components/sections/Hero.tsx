@@ -5,22 +5,14 @@ import { hero, site } from "../../../content/site";
 import { MaskLines, Magnetic } from "@/components/ui/Motion";
 import { motion } from "framer-motion";
 import { useIST } from "@/lib/useIST";
+import { firstVisit } from "@/components/shell/Preloader";
 
 export default function Hero() {
-  const [go, setGo] = useState(false);
   const [i, setI] = useState(0);
   const ref = useRef<HTMLElement>(null);
   const time = useIST();
-
-  useEffect(() => {
-    const on = () => setGo(true);
-    if (window.__nmReady) {
-      const id = setTimeout(on, 0);
-      return () => clearTimeout(id);
-    }
-    window.addEventListener("nm:ready", on, { once: true });
-    return () => window.removeEventListener("nm:ready", on);
-  }, []);
+  // Wait for the initials preloader only on a first visit. Repeat visits start at once.
+  const [d] = useState(() => (typeof window !== "undefined" && firstVisit() ? 0.95 : 0.05));
 
   useEffect(() => {
     const id = setInterval(() => setI((n) => (n + 1) % hero.cycle.length), 2600);
@@ -82,15 +74,15 @@ export default function Hero() {
         </div>
 
         <h1 className="display h-xl max-w-[16ch]">
-          <MaskLines lines={hero.lines} start={go} />
+          <MaskLines lines={hero.lines} delay={d} />
         </h1>
 
         <div className="grid12 mt-10 items-end gap-y-10">
           <motion.p
             className="col-span-12 max-w-[34ch] text-xl text-muted md:col-span-6 md:text-2xl"
             initial={{ opacity: 0, y: 20 }}
-            animate={go ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.5 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: d + 0.5 }}
           >
             {hero.sub}
           </motion.p>
@@ -98,8 +90,8 @@ export default function Hero() {
           <motion.div
             className="col-span-12 flex flex-wrap items-center gap-3 md:col-span-6 md:justify-end"
             initial={{ opacity: 0, y: 20 }}
-            animate={go ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.65 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: d + 0.65 }}
           >
             <Magnetic>
               <a href={hero.primary.href} className="btn btn-primary">
@@ -119,8 +111,8 @@ export default function Hero() {
           aria-label="What I build"
           className="hair mt-14 grid grid-cols-2 gap-x-6 gap-y-3 pt-6 md:grid-cols-4"
           initial={{ opacity: 0 }}
-          animate={go ? { opacity: 1 } : {}}
-          transition={{ delay: 0.8 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: d + 0.8 }}
         >
           {hero.cycle.map((c, k) => (
             <li
@@ -138,8 +130,8 @@ export default function Hero() {
         <motion.p
           className="label mt-8 !normal-case !tracking-[0.04em]"
           initial={{ opacity: 0 }}
-          animate={go ? { opacity: 1 } : {}}
-          transition={{ delay: 0.95 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: d + 0.95 }}
         >
           {hero.trust}
         </motion.p>

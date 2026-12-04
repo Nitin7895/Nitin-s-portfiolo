@@ -43,8 +43,8 @@ export function MaskLines({
   inView?: boolean;
 }) {
   const anim = inView
-    ? { whileInView: { y: 0 }, viewport: { once: true, margin: "-10% 0px" } }
-    : { animate: start ? { y: 0 } : { y: "110%" } };
+    ? { whileInView: { y: "0%" }, viewport: { once: true, margin: "-10% 0px" } }
+    : { animate: start ? { y: "0%" } : { y: "110%" } };
   return (
     <span className={className} style={{ display: "block" }}>
       {lines.map((l, i) => (

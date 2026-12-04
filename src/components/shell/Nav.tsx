@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { nav, site } from "../../../content/site";
 import { useIST } from "@/lib/useIST";
 
 export default function Nav() {
   const [hidden, setHidden] = useState(false);
   const time = useIST();
+  const base = usePathname() === "/" ? "" : "/";
 
   useEffect(() => {
     let last = window.scrollY;
@@ -39,13 +41,13 @@ export default function Nav() {
         aria-label="Primary"
         className="flex max-w-full items-center gap-1 rounded-full border border-line bg-bg/70 py-1.5 pl-5 pr-1.5 backdrop-blur-xl"
       >
-        <a href="#top" className="display mr-3 text-2xl leading-none" aria-label="Back to top">
+        <a href={`${base}#top`} className="display mr-3 text-2xl leading-none" aria-label="Back to top">
           {site.initials}
         </a>
         <ul className="hidden items-center md:flex">
           {nav.map((n) => (
             <li key={n.href}>
-              <a href={n.href} className="block px-3 py-2 text-sm text-muted transition-colors hover:text-fg">
+              <a href={`${base}${n.href}`} className="block px-3 py-2 text-sm text-muted transition-colors hover:text-fg">
                 {n.label}
               </a>
             </li>
@@ -68,7 +70,7 @@ export default function Nav() {
             <path className="icon-moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
           </svg>
         </button>
-        <a href="#contact" className="btn btn-primary !px-4 !py-2 text-sm">
+        <a href={`${base}#contact`} className="btn btn-primary !px-4 !py-2 text-sm">
           Let&apos;s talk
         </a>
       </nav>
