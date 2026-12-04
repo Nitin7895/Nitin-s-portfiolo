@@ -54,9 +54,18 @@ export default function Providers({ children }: { children: React.ReactNode }) {
         lenis.destroy();
       };
     };
-    const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 600));
-    idle(() => void start());
+    // Start on first interaction (or after 5s) so it never competes with page load.
+    const evs = ["pointermove", "scroll", "keydown", "touchstart"] as const;
+    const go = () => {
+      evs.forEach((e) => window.removeEventListener(e, go));
+      clearTimeout(timer);
+      void start();
+    };
+    evs.forEach((e) => window.addEventListener(e, go, { passive: true, once: true }));
+    const timer = setTimeout(go, 5000);
     return () => {
+      evs.forEach((e) => window.removeEventListener(e, go));
+      clearTimeout(timer);
       cancelled = true;
       cleanup?.();
     };

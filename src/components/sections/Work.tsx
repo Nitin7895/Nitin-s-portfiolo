@@ -15,7 +15,9 @@ export default function Work() {
   useEffect(() => {
     let revert: (() => void) | undefined;
     let cancelled = false;
-    (async () => {
+    const section = pin.current?.parentElement;
+    let io: IntersectionObserver | undefined;
+    const init = async () => {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
       if (cancelled) return;
       gsap.registerPlugin(ScrollTrigger);
@@ -45,8 +47,22 @@ export default function Work() {
       });
     });
       revert = () => mm.revert();
-    })();
+    };
+    // Load GSAP only when the section is within ~1.5 screens of the viewport.
+    if (section) {
+      io = new IntersectionObserver(
+        ([e]) => {
+          if (e.isIntersecting) {
+            io?.disconnect();
+            void init();
+          }
+        },
+        { rootMargin: "1500px 0px" }
+      );
+      io.observe(section);
+    }
     return () => {
+      io?.disconnect();
       cancelled = true;
       revert?.();
     };
