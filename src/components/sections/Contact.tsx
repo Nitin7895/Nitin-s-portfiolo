@@ -32,7 +32,7 @@ export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-h" className="section">
       <div className="wrap">
-        <p className="label mb-8">08 · Contact</p>
+        <p className="label mb-8">09 · Contact</p>
         <h2 id="contact-h" className="display h-xl max-w-[12ch]">
           <MaskLines lines={["Have a project", "in mind?"]} inView />
         </h2>

@@ -8,6 +8,7 @@ import Process from "@/components/sections/Process";
 import Skills from "@/components/sections/Skills";
 import Voices from "@/components/sections/Voices";
 import About from "@/components/sections/About";
+import Workflows from "@/components/sections/Workflows";
 import Contact from "@/components/sections/Contact";
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
         <Hero />
         <Build />
         <Work />
+        <Workflows />
         <Proof />
         <Process />
         <Skills />

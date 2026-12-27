@@ -7,7 +7,7 @@ export default function Process() {
   return (
     <section id="process" aria-labelledby="process-h" className="section">
       <div className="wrap">
-        <SectionHead n="04" id="process-h" title={p.title} intro={p.intro} />
+        <SectionHead n="05" id="process-h" title={p.title} intro={p.intro} />
         <ol>
           {p.steps.map((s, i) => (
             <li key={s.n}>

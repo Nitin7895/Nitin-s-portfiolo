@@ -9,7 +9,7 @@ export default function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-h" className="section overflow-hidden">
       <div className="wrap">
-        <SectionHead n="05" id="skills-h" title={skills.title} intro={skills.intro} />
+        <SectionHead n="06" id="skills-h" title={skills.title} intro={skills.intro} />
         <div className="grid12 gap-y-10">
           {skills.groups.map((g, i) => (
             <Reveal key={g.name} delay={0.05 * i} className="col-span-12 sm:col-span-6 md:col-span-4">

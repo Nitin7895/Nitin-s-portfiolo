@@ -68,7 +68,7 @@ export const build = {
       title: "AI voice agents and chatbots",
       outcome: "An assistant that answers customers while you sleep.",
       detail: "Voice and chat agents wired to your calendar, CRM or inbox.",
-      tech: ["OpenAI", "n8n", "Next.js"],
+      tech: ["Vapi", "OpenAI", "n8n"],
       example: "#work",
     },
     {
@@ -77,8 +77,8 @@ export const build = {
       title: "Business automations",
       outcome: "Leads that land in your CRM without anyone copying them over.",
       detail: "API integrations, lead and CRM workflows, follow-ups.",
-      tech: ["n8n", "OpenAI", "Supabase"],
-      example: "#work",
+      tech: ["n8n", "Make", "Claude API"],
+      example: "#workflows",
     },
     {
       id: "sites",
@@ -86,7 +86,7 @@ export const build = {
       title: "High-converting business websites",
       outcome: "A site that turns visitors into booked calls.",
       detail: "Fast, clear, built around one action: getting in touch.",
-      tech: ["Next.js", "TypeScript", "Vercel"],
+      tech: ["Next.js", "React", "Tailwind CSS"],
       example: "#work",
     },
   ],
@@ -117,70 +117,120 @@ export const howIWork = {
       n: "01",
       title: "Discovery",
       body: "A short call. We agree what you need, what done looks like and what it costs.",
-      time: todo("confirm timeline"),
+      time: "Day 1",
       get: "A written scope you can approve.",
     },
     {
       n: "02",
       title: "Build",
       body: "I build in the open, with a working preview you can click through.",
-      time: "Small projects: 5–7 days. TODO: confirm for your real range.",
+      time: "Days 2–6 on a typical 5–7 day project.",
       get: "A live preview link from the first days.",
     },
     {
       n: "03",
       title: "Review",
       body: "You test it. I fix what you find until it is right.",
-      time: todo("confirm timeline"),
+      time: "Live testing during the build.",
       get: "A clear list of changes, handled one by one.",
     },
     {
       n: "04",
       title: "Handover",
       body: "I launch it, show you how it works and hand it all over.",
-      time: todo("confirm timeline"),
-      get: "Full code ownership, walkthrough videos and a support window. TODO: confirm support length.",
+      time: "Day 7",
+      get: "Full code ownership, walkthrough videos and ongoing support.",
     },
   ],
 };
 
 export const skills = {
   title: "Skills",
-  intro: "Only tools I actually use.",
+  intro: "The tools I ship with.",
   groups: [
-    { name: "Frontend", items: ["Next.js", "TypeScript", todo("add more")] },
-    { name: "Backend", items: [todo("add backend skills (e.g. Node?)")] },
-    { name: "Database", items: ["Supabase", todo("add (e.g. Postgres?)")] },
-    { name: "AI and Automation", items: ["OpenAI", "n8n"] },
-    { name: "DevOps and Tools", items: ["Vercel", todo("add more")] },
+    { name: "Frontend", items: ["Next.js", "React", "TypeScript", "Tailwind CSS"] },
+    { name: "Backend and APIs", items: ["Supabase", "Gmail API", "Google Maps API", "Stripe", "Twilio"] },
+    { name: "Database", items: ["Supabase", "Airtable"] },
+    { name: "AI", items: ["OpenAI", "Claude API", "Gemini API", "Vapi"] },
+    { name: "Automation", items: ["n8n", "Make", "Zapier", "WhatsApp"] },
+    { name: "Platforms and tools", items: ["Vercel", "GitHub", "Lovable", "Shopify", "Formspree"] },
+  ],
+};
+
+export const workflows = {
+  title: "Workflows I've built",
+  intro: "Automation and AI systems, with what each one taught me.",
+  items: [
+    {
+      name: "Google Maps lead scraper",
+      category: "n8n · Data extraction",
+      body: "Collects business listings and contact details from Google Maps, handles concurrency limits, removes duplicate places and exports a clean CSV for outreach.",
+      impact: "Saves 4–5 hours of manual collection per list.",
+      lesson: "Checkpointing and state management matter more than raw speed.",
+      tools: ["n8n", "Google Maps API", "CSV export"],
+    },
+    {
+      name: "Cold email follow-up system",
+      category: "Gmail · Email automation",
+      body: "Tracks opens, clicks and replies, tags leads by engagement and sends follow-ups on its own.",
+      impact: "Cuts manual follow-up time by 70%.",
+      lesson: "Hidden spans survive Gmail but not corporate gateways. Use opaque IDs and idempotency logs.",
+      tools: ["n8n", "Gmail API", "Claude API"],
+    },
+    {
+      name: "SEO keyword clustering pipeline",
+      category: "AI pipeline · Content strategy",
+      body: "Groups keywords by search intent, maps them against existing content, finds gaps and produces a content plan.",
+      impact: "Organised a content strategy for 30K+ monthly impressions.",
+      lesson: "Embeddings plus clustering is steadier than an LLM alone. Validate the schema so JSON never breaks.",
+      tools: ["n8n", "Airtable", "Claude API"],
+    },
+    {
+      name: "AI model evaluator",
+      category: "LLM benchmarking",
+      body: "Sends the same prompt to Claude, GPT-4 and Gemini in parallel, then compares answers and cost side by side.",
+      impact: "Model choices based on data.",
+      lesson: "Structured output matters. Parse and retry beats prompt wording.",
+      tools: ["Claude API", "OpenAI API", "Gemini API"],
+    },
+  ],
+  buildingTitle: "Building now",
+  building: [
+    {
+      name: "Multi-tenant plumber SaaS",
+      body: "White-label booking and dispatch for service businesses: AI lead capture, scheduling, invoicing and follow-ups. Next.js, Supabase, n8n.",
+      status: "In development",
+    },
+    {
+      name: "AI model evaluator",
+      body: "A framework that helps teams compare models on accuracy, speed and cost for their own workflow.",
+      status: "MVP live",
+    },
   ],
 };
 
 export type Testimonial = {
-  name: string;
+  name?: string;
   role: string;
-  company?: string;
   quote: string;
-  video?: string;
-  confirmed: boolean;
+  video: { src: string; poster: string; captions: string };
 };
 
-export const testimonials: { title: string; items: Testimonial[] } = {
+export const testimonials: { title: string; intro: string; items: Testimonial[] } = {
   title: "In their words",
+  intro: "Two clients, on video.",
   items: [
     {
       name: "Tamada",
-      role: "Co-founder",
-      company: "Rise Catalyst",
-      quote: todo("paste Tamada's real quote"),
-      video: todo("add testimonial video link or file"),
-      confirmed: true,
+      role: "Co-founder, Rise Catalyst",
+      quote:
+        "He was very efficient and very communicative from the beginning. He asked the right questions… he delivered a really quick, responsive, beautiful website.",
+      video: { src: "/media/tamada.mp4", poster: "/media/tamada.jpg", captions: "/media/tamada.vtt" },
     },
     {
-      name: "Anonymous",
       role: "Service business owner",
-      quote: todo("paste the real quote. Only show once you confirm this testimonial"),
-      confirmed: false,
+      quote: "My client list is going up, and I'm reaping all the benefits.",
+      video: { src: "/media/service-client.mp4", poster: "/media/service-client.jpg", captions: "/media/service-client.vtt" },
     },
   ],
 };
@@ -189,10 +239,9 @@ export const about = {
   title: "About",
   paragraphs: [
     "I'm Nitin, a full-stack developer based in Gurgaon, India. I build custom web apps, AI voice agents, business automations and websites for businesses that want something that works, not a template.",
-    "I keep things simple. I write short updates, I show working software early, and I hand over everything I build. " +
-      todo("add 1–2 true, personal lines: what you enjoy building, how you like to work"),
+    "You deal with me directly, with no agency layers. I write short updates, show working software early and hand over all the code and workflows to your own accounts.",
   ],
-  portrait: todo("add portrait photo at /public/portrait.jpg"),
+  portrait: "/portrait.jpg",
 };
 
 export const contact = {

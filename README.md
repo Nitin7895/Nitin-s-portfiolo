@@ -42,17 +42,13 @@ git push -u origin main
 
 ## TODO checklist (what still needs you)
 
-- [ ] GitHub URL, LinkedIn URL (`content/site.ts` → `links`)
+- [ ] GitHub URL and LinkedIn URL (`content/site.ts` → `links`)
 - [ ] `public/resume.pdf` (the footer link 404s until it exists)
-- [ ] Confirm the stack and skills (`skills` groups). Only Next.js, TypeScript, Supabase, n8n, OpenAI and Vercel are listed so far.
-- [ ] Rise Catalyst: role, stack, problem, approach, what you built, live link, screenshots, Tamada's video, and whether the "4 to 19 bookings per month" result is real
-- [ ] Service business project: role, stack, problem, approach, built, redacted screenshots, and whether "15+ customers in two months" is real
-- [ ] Third project: everything. Replace the illustrative workflow diagram with the real architecture (`src/components/ui/WorkflowDiagram.tsx`)
-- [ ] Testimonials: Tamada's quote and video; the "Service business owner" quote and your confirmation
-- [ ] About: 1 to 2 true personal lines, portrait photo
-- [ ] Process timelines and support window (only "small projects 5 to 7 days" is pre-filled, from your brief, and flagged to confirm)
-- [ ] Optional: demo for the Proof section, booking link (`links.booking`)
-- [ ] Verified Resend sender domain and the env vars above
+- [ ] Real screenshots for the three projects, and the Rise Catalyst live URL
+- [ ] Confirm the numbers taken from the old site: 4 → 19 bookings, 15+ customers, 4–5 hours, 70%, 30K+ impressions, 5 and 4 day delivery
+- [ ] Confirm the skills list, taken from the old site's tools
+- [ ] Proofread the video captions (`public/media/*.vtt`), made with a small speech model
+- [ ] Optional: Proof section demo, booking link, verified Resend domain and env vars
 
 ## Optional upgrades
 

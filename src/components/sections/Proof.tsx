@@ -61,7 +61,7 @@ export default function Proof() {
   return (
     <section id="proof" aria-labelledby="proof-h" className="section">
       <div className="wrap">
-        <SectionHead n="03" id="proof-h" title={proof.title} intro={proof.intro} />
+        <SectionHead n="04" id="proof-h" title={proof.title} intro={proof.intro} />
         <div className="grid12 gap-y-10">
           <Reveal className="col-span-12 grid gap-8 md:col-span-7 md:grid-cols-1">
             <Field

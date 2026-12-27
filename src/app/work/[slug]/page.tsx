@@ -6,6 +6,7 @@ import { isTodo } from "../../../../content/site";
 import { T } from "@/components/ui/Todo";
 import { DeviceFrame } from "@/components/ui/DeviceFrame";
 import { WorkflowDiagram } from "@/components/ui/WorkflowDiagram";
+import { VideoPlayer } from "@/components/ui/VideoPlayer";
 import { Reveal } from "@/components/ui/Motion";
 import Nav from "@/components/shell/Nav";
 import Footer from "@/components/sections/Footer";
@@ -53,12 +54,14 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <T>{p.outcome}</T>
         </p>
 
-        <div className="mt-20">
-          <DeviceFrame label={p.name} withheld={p.withheld} />
-          <p className="mt-10 text-center text-sm">
-            <T>{p.screenshots}</T>
-          </p>
-        </div>
+        {p.screenshots && (
+          <div className="mt-20">
+            <DeviceFrame label={p.name} withheld={p.withheld} />
+            <p className="mt-10 text-center text-sm">
+              <T>{p.screenshots}</T>
+            </p>
+          </div>
+        )}
 
         <div className="mt-24">
           {rows.map(([k, v]) => (
@@ -81,24 +84,29 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
               ))}
             </p>
           </div>
-          <div className="hair grid12 gap-y-3 py-10">
-            <h2 className="label col-span-12 md:col-span-3">Link and video</h2>
-            <p className="col-span-12 space-y-2 md:col-span-9">
-              <span className="block">
+          {p.link && (
+            <div className="hair grid12 gap-y-3 py-10">
+              <h2 className="label col-span-12 md:col-span-3">Live site</h2>
+              <p className="col-span-12 md:col-span-9">
                 <T>{p.link}</T>
-              </span>
-              <span className="block">
-                <T>{p.video}</T>
-              </span>
-            </p>
-          </div>
+              </p>
+            </div>
+          )}
+          {p.video && (
+            <div className="hair grid12 gap-y-3 py-10">
+              <h2 className="label col-span-12 md:col-span-3">The client, on video</h2>
+              <div className="col-span-12 md:col-span-6">
+                <VideoPlayer video={p.video} label={`Client video about ${p.name}`} className="max-h-[70vh] object-contain" />
+              </div>
+            </div>
+          )}
         </div>
 
         {p.diagram && (
           <div className="mt-16">
             <h2 className="label mb-6">How it fits together</h2>
             <div className="card p-6 md:p-10">
-              <WorkflowDiagram />
+              <WorkflowDiagram nodes={p.diagram} />
             </div>
           </div>
         )}
