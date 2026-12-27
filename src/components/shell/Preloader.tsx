@@ -59,7 +59,7 @@ export default function Preloader() {
       {show && (
         <m.div
           aria-hidden
-          className="fixed inset-0 z-[400] flex items-center justify-center bg-bg"
+          className="preloader fixed inset-0 z-[400] flex items-center justify-center bg-bg"
           exit={{ y: "-100%", transition: { duration: 0.8 } }}
         >
           <m.span

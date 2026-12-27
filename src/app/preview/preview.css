@@ -1,0 +1,149 @@
+body:has(.lp) {
+  background: #f2ede3;
+}
+body:has(.lp) .grain,
+body:has(.lp) .vignette,
+body:has(.lp) .cursor,
+body:has(.lp) .preloader {
+  display: none !important;
+}
+.lp {
+  --ink: #171310;
+  --soft: #5b534b;
+  --red: #a3261b;
+  --pad: clamp(1.5rem, 6vw, 6rem);
+  position: relative;
+  background: #f2ede3;
+  color: var(--ink);
+  font-family: var(--lp-text), system-ui, sans-serif;
+}
+.lp ::selection { background: var(--red); color: #f2ede3; }
+.lp a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: var(--red);
+  padding-block: 0.4rem;
+}
+.lp a:hover { color: var(--red); }
+.lp-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+}
+.lp-line path { stroke: var(--red); stroke-width: 1.25; }
+
+.lp-hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--pad) 1.75rem;
+}
+.lp-mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--ink);
+  font-size: 0.85rem;
+}
+.lp-name {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: var(--lp-display), Didot, serif;
+  font-weight: 400;
+  font-optical-sizing: auto;
+  font-size: min(23vw, 29svh);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  padding-block: 1.5rem;
+}
+.lp-second { align-self: flex-end; font-style: italic; }
+.lp-i { position: relative; display: inline-block; }
+.lp-dot {
+  position: absolute;
+  left: 50%;
+  top: 0.1em;
+  width: 0.095em;
+  height: 0.095em;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--red);
+}
+.lp-foot {
+  display: grid;
+  gap: 1.5rem 3rem;
+  border-top: 1px solid var(--ink);
+  padding-top: 1.25rem;
+}
+.lp-lede {
+  font-family: var(--lp-display), serif;
+  font-size: clamp(1.35rem, 2vw, 2rem);
+  line-height: 1.2;
+}
+.lp-index li {
+  display: flex;
+  gap: 1rem;
+  padding-block: 0.3rem;
+  border-bottom: 1px solid #17131022;
+  font-size: 0.95rem;
+}
+.lp-index span { width: 1.5rem; font-family: var(--lp-display), serif; font-style: italic; color: var(--red); }
+.lp-act { display: flex; flex-wrap: wrap; align-content: start; gap: 0.5rem 2rem; font-size: 1.05rem; }
+.lp-act p { flex-basis: 100%; font-size: 0.85rem; color: var(--soft); }
+@media (min-width: 900px) {
+  .lp-foot { grid-template-columns: 1.2fr 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .lp-hide { display: none; }
+  .lp-name { font-size: 29vw; }
+}
+
+.lp-spread { height: 230svh; border-top: 1px solid var(--ink); }
+.lp-stick {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1rem;
+  padding: 2rem var(--pad) 4rem;
+}
+.lp-figure { display: flex; flex-direction: column; justify-content: center; }
+.lp-small { font-size: 0.85rem; color: var(--soft); }
+.lp-count {
+  font-family: var(--lp-display), serif;
+  font-size: min(48vw, 24svh);
+  line-height: 0.95;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.lp-ticks { display: flex; gap: clamp(3px, 0.7vw, 9px); height: 2.25rem; margin-top: 0.5rem; }
+.lp-ticks i { width: 2px; background: #17131022; transition: background-color 0.3s; }
+.lp-ticks i.was { background: var(--ink); }
+.lp-ticks i.new { background: var(--red); }
+.lp-story { align-self: center; max-width: 34rem; }
+.lp-story h2 {
+  font-family: var(--lp-display), serif;
+  font-weight: 400;
+  font-size: clamp(1.7rem, 3.6vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin-block: 0.9rem 1.1rem;
+}
+.lp-story em { color: var(--red); }
+.lp-body { color: var(--soft); max-width: 42ch; }
+.lp-stack { font-size: 0.85rem; margin-block: 1rem 1.25rem; white-space: pre-wrap; }
+.lp-rule { position: absolute; left: var(--pad); right: var(--pad); bottom: 1.75rem; height: 0; }
+@media (min-width: 900px) {
+  .lp-stick { grid-template-rows: 1fr; grid-template-columns: 1fr 1fr; gap: 4rem; padding-block: 4rem; }
+  .lp-count { font-size: min(27vw, 58svh); }
+  .lp-story { border-left: 1px solid var(--ink); padding-left: 4rem; }
+}
+.lp-end { padding: 6rem var(--pad); border-top: 1px solid var(--ink); color: var(--soft); font-size: 0.9rem; }
