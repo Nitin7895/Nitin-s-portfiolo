@@ -1,6 +1,6 @@
 # Nitin Mishra: portfolio
 
-Next.js (App Router) + TypeScript + Tailwind. Framer Motion (lazy), GSAP ScrollTrigger and Lenis (loaded after first paint), React Hook Form + Zod, Resend.
+Next.js (App Router) + TypeScript + Tailwind, Lenis smooth scroll, React Hook Form + Zod, Resend. The "Line" design lives in `src/components/line/`.
 
 ```bash
 npm install

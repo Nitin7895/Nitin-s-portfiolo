@@ -13,12 +13,12 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0A0A0B",
-          color: "#C8A96A",
+          background: "#F2EDE3",
+          color: "#A3261B",
           fontSize: 34,
           fontFamily: "Georgia, serif",
           borderRadius: 14,
-          border: "2px solid #C8A96A",
+          border: "2px solid #A3261B",
         }}
       >
         NM

@@ -1,18 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Bodoni_Moda, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { site } from "../../content/site";
-import Providers from "@/components/shell/Providers";
+import SmoothScroll from "@/components/shell/SmoothScroll";
 
-const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
-const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
-const serif = Instrument_Serif({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-});
+const text = Instrument_Sans({ variable: "--font-text", subsets: ["latin"], display: "swap" });
+const display = Bodoni_Moda({ variable: "--font-display", subsets: ["latin"], style: ["normal", "italic"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -29,11 +22,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: `${site.name} | ${site.role}`, description: site.description },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#0A0A0B",
-  width: "device-width",
-  initialScale: 1,
-};
+export const viewport: Viewport = { themeColor: "#F2EDE3", width: "device-width", initialScale: 1 };
 
 const personLd = {
   "@context": "https://schema.org",
@@ -42,28 +31,20 @@ const personLd = {
   jobTitle: site.role,
   email: `mailto:${site.email}`,
   url: site.url,
+  sameAs: [site.links.github, site.links.linkedin],
   address: { "@type": "PostalAddress", addressLocality: "Gurgaon", addressCountry: "IN" },
 };
 
-const themeScript = `try{var t=localStorage.getItem('nm-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
-      </head>
+    <html lang="en" className={`${text.variable} ${display.variable}`}>
       <body>
-        <a
-          href="#main"
-          className="fixed left-4 top-4 z-[300] -translate-y-24 rounded-full bg-accent px-4 py-2 text-sm text-bg focus:translate-y-0"
-        >
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
+        <a href="#main" className="fixed left-4 top-4 z-50 -translate-y-24 bg-fg px-4 py-2 text-sm text-bg focus:translate-y-0">
           Skip to content
         </a>
-        <Providers>{children}</Providers>
-        <div className="grain" aria-hidden />
-        <div className="vignette" aria-hidden />
+        {children}
+        <SmoothScroll />
       </body>
     </html>
   );

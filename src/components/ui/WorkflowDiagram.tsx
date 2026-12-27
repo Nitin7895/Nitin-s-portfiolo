@@ -4,7 +4,7 @@ export function WorkflowDiagram({ nodes }: { nodes: { label: string; sub: string
     <ol className="flex flex-col items-stretch gap-2 md:flex-row md:items-center" aria-label="Workflow steps">
       {nodes.map((n, i) => (
         <li key={n.label} className="flex flex-1 flex-col items-center gap-2 md:flex-row">
-          <div className="w-full flex-1 rounded-2xl border border-line bg-bg2 px-4 py-5 text-center">
+          <div className="w-full flex-1 border border-line px-4 py-5 text-center">
             <p className="display text-2xl">{n.label}</p>
             <p className="label mt-2">{n.sub}</p>
           </div>

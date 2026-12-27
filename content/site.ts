@@ -27,11 +27,10 @@ export const site = {
 };
 
 export const nav = [
-  { label: "Build", href: "#build" },
   { label: "Work", href: "#work" },
+  { label: "Clients", href: "#voices" },
   { label: "Process", href: "#process" },
   { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
 ];
 
 export const hero = {
@@ -97,16 +96,15 @@ export const work = {
   intro: "Real projects. Client work under NDA is labelled as such.",
 };
 
-export const proof = {
-  title: "What could automation save you?",
-  intro:
-    "A rough estimate you can edit. It uses your numbers, not mine. Treat it as a starting point for a conversation.",
-  demo: {
-    title: "Live demo",
-    body: todo(
-      "add a demo: chat widget, voice-agent sample audio or a Loom link. Remove this block if you have none."
-    ),
-  },
+export const demo = {
+  title: "Watch a message become a booking.",
+  note: "A demonstration with a sample message. Nothing is sent.",
+  steps: [
+    { name: "Message", text: "“Hi, do you have a slot this week?”" },
+    { name: "Qualify", text: "The assistant asks what is needed and when." },
+    { name: "Book", text: "The time goes into the calendar." },
+    { name: "Follow up", text: "A confirmation and a reminder go out." },
+  ],
 };
 
 export const howIWork = {

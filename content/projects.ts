@@ -15,6 +15,8 @@ export type Project = {
   kind: string;
   withheld?: boolean;
   outcome: string;
+  /** [plain, emphasised, plain] */
+  headline: [string, string, string];
   role: string;
   stack: string[];
   problem?: string;
@@ -35,6 +37,7 @@ export const videos = {
 export const projects: Project[] = [
   {
     slug: "dental-booking",
+    headline: ["A dental clinic’s bookings,", "from four to nineteen", "a month."],
     n: "01",
     name: "Dental booking system",
     kind: "Booking system and lead capture",
@@ -48,6 +51,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rise-catalyst",
+    headline: ["Rise Catalyst, from concept to live in", "five days", "."],
     n: "02",
     name: "Rise Catalyst",
     kind: "Custom website",
@@ -64,6 +68,7 @@ export const projects: Project[] = [
   },
   {
     slug: "service-business",
+    headline: ["A service business with", "fifteen new customers", "in two months."],
     n: "03",
     name: "Service business website",
     kind: "Website and lead capture",
@@ -80,6 +85,7 @@ export const projects: Project[] = [
   },
   {
     slug: "cold-email-follow-up",
+    headline: ["Follow-ups that", "send themselves", "."],
     n: "04",
     name: "Cold email follow-up system",
     kind: "n8n + Claude automation",

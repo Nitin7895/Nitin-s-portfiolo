@@ -1,33 +1,27 @@
-import Nav from "@/components/shell/Nav";
-import Hero from "@/components/sections/Hero";
-import Build from "@/components/sections/Build";
-import Work from "@/components/sections/Work";
-import Footer from "@/components/sections/Footer";
-import Proof from "@/components/sections/Proof";
-import Process from "@/components/sections/Process";
-import Skills from "@/components/sections/Skills";
-import Voices from "@/components/sections/Voices";
-import About from "@/components/sections/About";
-import Workflows from "@/components/sections/Workflows";
-import Contact from "@/components/sections/Contact";
+import Line from "@/components/line/Line";
+import TopBar from "@/components/line/TopBar";
+import Opening from "@/components/line/Opening";
+import Offer from "@/components/line/Offer";
+import Demo from "@/components/line/Demo";
+import Spreads from "@/components/line/Spreads";
+import Clients from "@/components/line/Clients";
+import Ledger from "@/components/line/Ledger";
+import Contact from "@/components/line/Contact";
 
 export default function Home() {
   return (
     <>
-      <Nav />
-      <main id="main">
-        <Hero />
-        <Build />
-        <Work />
-        <Workflows />
-        <Proof />
-        <Process />
-        <Skills />
-        <Voices />
-        <About />
+      <TopBar />
+      <main id="main" className="page">
+        <Line />
+        <Opening />
+        <Offer />
+        <Demo />
+        <Spreads />
+        <Clients />
+        <Ledger />
         <Contact />
       </main>
-      <Footer />
     </>
   );
 }
