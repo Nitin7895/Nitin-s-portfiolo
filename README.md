@@ -42,7 +42,6 @@ git push -u origin main
 
 ## TODO checklist (what still needs you)
 
-- [ ] LinkedIn URL (`content/site.ts` → `links`)
 - [ ] `public/resume.pdf` (the footer link 404s until it exists)
 - [ ] Real screenshots for the three projects, and the Rise Catalyst live URL
 - [ ] Confirm the numbers taken from the old site: 4 → 19 bookings, 15+ customers, 4–5 hours, 70%, 30K+ impressions, 5 and 4 day delivery
