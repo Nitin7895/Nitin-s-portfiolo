@@ -17,7 +17,7 @@ export const site = {
   email: "nitinmishra04821@gmail.com",
   whatsapp: { display: "+91 92587 06148", href: "https://wa.me/919258706148" },
   links: {
-    github: todo("add GitHub URL"),
+    github: "https://github.com/Nitin7895",
     linkedin: todo("add LinkedIn URL"),
     resume: "/resume.pdf", // put your PDF at /public/resume.pdf
     booking: "" as string, // none for now; set a URL to show a booking button
