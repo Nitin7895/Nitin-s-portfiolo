@@ -28,13 +28,13 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   const i = projects.indexOf(p);
   const next = projects[(i + 1) % projects.length];
 
-  const rows: [string, string][] = [
+  const rows = [
     ["Problem", p.problem],
     ["Approach", p.approach],
     ["What I built", p.built],
     ["My role", p.role],
     ["Result", p.result],
-  ];
+  ].filter((r): r is [string, string] => Boolean(r[1]));
 
   return (
     <>

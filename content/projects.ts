@@ -4,7 +4,7 @@ export type Video = { src: string; poster: string; captions: string };
 
 export type Stat = { heading: string; unit: string; note: string } & (
   | { type: "compare"; before: number; after: number }
-  | { type: "count"; value: string }
+  | { type: "count"; value: string; dots: number }
   | { type: "reduce"; percent: number }
 );
 
@@ -17,8 +17,8 @@ export type Project = {
   outcome: string;
   role: string;
   stack: string[];
-  problem: string;
-  approach: string;
+  problem?: string;
+  approach?: string;
   built: string;
   result: string;
   link?: string;
@@ -34,24 +34,37 @@ export const videos = {
 
 export const projects: Project[] = [
   {
-    slug: "rise-catalyst",
+    slug: "dental-booking",
     n: "01",
+    name: "Dental booking system",
+    kind: "Booking system and lead capture",
+    withheld: true,
+    outcome: "Monthly bookings grew from 4 to 19.",
+    role: "Lead developer",
+    stack: ["Next.js", "Supabase", "Resend", "WhatsApp", "Stripe"],
+    built: "A booking system with lead capture for a dental clinic, live and with ongoing support.",
+    result: "4 → 19 bookings a month (+375%).",
+    stat: { type: "compare", before: 4, after: 19, heading: "Bookings per month", unit: "4 → 19 bookings a month", note: "+375%" },
+  },
+  {
+    slug: "rise-catalyst",
+    n: "02",
     name: "Rise Catalyst",
     kind: "Custom website",
-    outcome: "Bookings went from 4 to 19 a month.",
+    outcome: "A custom website built to bring in more business leads.",
     role: "Website design and build",
     stack: ["Next.js", "Supabase", "Tailwind CSS", "Vercel"],
     problem: "Rise Catalyst needed a professional custom website, built quickly, to bring in more business leads.",
     approach: "A fast, responsive site with clear paths that turn visitors into leads.",
     built: "A custom, fast-loading, fully responsive business website, designed to convert visitors into qualified leads.",
-    result: "4 → 19 bookings a month. Live 5 days after the concept.",
+    result: "Live 5 days after the concept.",
     link: todo("add the Rise Catalyst live URL"),
     video: videos.tamada,
-    stat: { type: "compare", before: 4, after: 19, heading: "Bookings per month", unit: "4 → 19 bookings a month", note: "Live in 5 days" },
+    stat: { type: "count", value: "5", dots: 5, heading: "Concept to live", unit: "Days from concept to live", note: "Custom website" },
   },
   {
     slug: "service-business",
-    n: "02",
+    n: "03",
     name: "Service business website",
     kind: "Website and lead capture",
     withheld: true,
@@ -63,11 +76,11 @@ export const projects: Project[] = [
     built: "A clean, well organised website with streamlined lead capture so potential clients can get in touch easily.",
     result: "15+ customers acquired in the first two months. Live in 4 days.",
     video: videos.service,
-    stat: { type: "count", value: "15+", heading: "New customers", unit: "In the first two months", note: "Live in 4 days" },
+    stat: { type: "count", value: "15+", dots: 15, heading: "New customers", unit: "In the first two months", note: "Live in 4 days" },
   },
   {
     slug: "cold-email-follow-up",
-    n: "03",
+    n: "04",
     name: "Cold email follow-up system",
     kind: "n8n + Claude automation",
     outcome: "Manual follow-up time cut by 70%.",

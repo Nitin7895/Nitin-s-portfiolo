@@ -31,9 +31,9 @@ export function ProjectVisual({ project, className }: { project: Project; classN
       {s.type === "count" && (
         <div className="flex flex-1 flex-col justify-center py-6">
           <p className="display text-[clamp(6rem,13vw,12rem)] leading-none text-accent tabular-nums">{s.value}</p>
-          <div className="mt-6 grid max-w-[18rem] grid-cols-[repeat(15,1fr)] gap-1.5" aria-hidden>
-            {Array.from({ length: 15 }, (_, i) => (
-              <span key={i} className="aspect-square rounded-full bg-accent" style={{ opacity: 0.35 + (i / 14) * 0.65 }} />
+          <div className="mt-6 grid max-w-[18rem] grid-cols-[repeat(15,minmax(0,1fr))] gap-1.5" aria-hidden>
+            {Array.from({ length: s.dots }, (_, i) => (
+              <span key={i} className="aspect-square rounded-full bg-accent" style={{ opacity: 0.35 + (i / Math.max(1, s.dots - 1)) * 0.65 }} />
             ))}
           </div>
         </div>
