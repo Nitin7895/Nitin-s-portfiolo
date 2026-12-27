@@ -96,6 +96,13 @@ export const work = {
   intro: "Real projects. Client work under NDA is labelled as such.",
 };
 
+/** Made-up example messages for the hero animation. Labelled "sample" on screen. */
+export const heroSamples = [
+  "Hi, can I get an appointment on Friday?",
+  "My sink is leaking. Can someone come today?",
+  "Do you install solar? I'd like a quote.",
+];
+
 export const demo = {
   title: "Watch a message become a booking.",
   note: "A demonstration with a sample message. Nothing is sent.",

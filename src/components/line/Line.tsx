@@ -21,6 +21,10 @@ export default function Line() {
     let startY = 0;
     let endY = 0;
     let raf = 0;
+    // On arrival the line draws itself out of the dot.
+    let intro = still ? 1 : 0;
+    let introRaf = 0;
+    const t0 = performance.now();
 
     const draw = () => {
       if (!len) return;
@@ -29,7 +33,7 @@ export default function Line() {
       const last = back * clamp((window.scrollY + vh - endY - vh * 0.05) / (vh * 0.2));
       const atBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 4;
       const shown = still || atBottom ? len : across + down + last;
-      path.current!.style.strokeDashoffset = String(Math.max(0, len - shown));
+      path.current!.style.strokeDashoffset = String(Math.max(0, len - shown * intro));
     };
 
     const measure = () => {
@@ -67,14 +71,25 @@ export default function Line() {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(draw);
     };
+    const play = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - t0 - 1100) / 1500));
+      intro = 1 - Math.pow(1 - t, 3);
+      draw();
+      if (t < 1) introRaf = requestAnimationFrame(play);
+    };
     measure();
+    if (!still) introRaf = requestAnimationFrame(play);
     document.fonts.ready.then(measure);
+    // The letters move as they arrive, so measure again when they settle.
+    root.addEventListener("animationend", measure);
     const ro = new ResizeObserver(measure);
     ro.observe(root);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       ro.disconnect();
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(introRaf);
+      root.removeEventListener("animationend", measure);
       window.removeEventListener("scroll", onScroll);
     };
   }, []);

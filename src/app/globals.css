@@ -297,3 +297,85 @@ body {
   .entry summary.row .soft { grid-column: 1 / -1; grid-row: 2; }
   .entry summary.row .plus { grid-column: 2; grid-row: 1; }
 }
+
+/* opening: stage, motion, live note and results */
+.open-stage { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.open-stage .open-name { flex: none; }
+.ltr { display: inline-block; animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--k) * 60ms); }
+.ltr > span { display: inline-block; transition: translate 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.45s; }
+@media (hover: hover) {
+  .ltr:hover > span { translate: 0 -0.04em; color: var(--accent); }
+}
+@keyframes rise { from { translate: 0 0.22em; } }
+@keyframes slide { from { translate: 0 10px; } }
+
+.open-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  animation: ring 2.8s 2.6s ease-out infinite;
+}
+@keyframes ring { from { scale: 1; opacity: 0.9; } 70%, to { scale: 3.2; opacity: 0; } }
+
+.open-mast,
+.open-foot { position: relative; }
+.open-mast { animation: slide 1s both; }
+.open-foot { border-top: 0; }
+.open-foot::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--fg); transform-origin: left; animation: draw 1.4s 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.open-lede { animation: slide 1s 0.3s both; }
+.open-act { animation: slide 1s 0.5s both; }
+.open-index li { animation: fade 0.9s both; animation-delay: calc(900ms + var(--k) * 110ms); }
+.open-index a { transition: padding-left 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s; }
+.open-index a:hover { padding-left: 0.6rem; }
+@keyframes fade { from { opacity: 0; translate: 0 10px; } }
+@keyframes draw { from { scale: 0 1; } }
+
+.ticket { display: none; }
+.caret { display: inline-block; width: 1px; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: var(--accent); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.stamp {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.15rem 0.9rem;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  rotate: -5deg;
+  opacity: 0;
+  scale: 1.5;
+}
+.stamp.on { opacity: 1; scale: 1; transition: opacity 0.25s, scale 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+
+.proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-block: 0.5rem 1.5rem; animation: fade 1s 1s both; }
+.proof li { border-top: 1px solid var(--fg); padding-top: 0.6rem; }
+.proof b { display: block; font-family: var(--font-display), serif; font-weight: 400; font-size: clamp(1.8rem, 4vw, 4.6rem); line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+.proof i { font-style: normal; color: var(--accent); margin-inline: 0.12em; font-size: 0.7em; }
+.proof sup { position: static; vertical-align: super; font-size: 0.6em; color: var(--accent); }
+.proof span { display: block; font-size: 0.8rem; line-height: 1.4; color: var(--muted); }
+
+/* wide, tall screens: the note and results sit in the open space around the name */
+@media (min-width: 1100px) and (min-height: 640px) {
+  .ticket {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: calc(50% - min(19svh, 15vw));
+    width: min(25rem, 32vw);
+    border-left: 1px solid var(--fg);
+    padding-left: 1.5rem;
+    animation: fade 1s 1.4s both;
+  }
+  .ticket-msg { font-family: var(--font-display), serif; font-style: italic; font-size: clamp(1.35rem, 2vw, 2.25rem); line-height: 1.25; min-height: 2.6em; margin-top: 0.4rem; }
+  .proof { position: absolute; left: 0; bottom: max(0px, calc(50% - min(27svh, 21vw))); width: min(40rem, 38vw); padding: 0; }
+}
+
+/* keep the note clear of the surname on shorter screens */
+@media (min-width: 1100px) and (min-height: 640px) {
+  .ticket { top: calc(50% - min(19.5svh, 15.5vw)); }
+  .ticket-msg { font-size: min(2vw, 3.3svh, 2.25rem); }
+  .stamp { position: absolute; top: -0.5rem; right: 0; margin: 0; }
+}
