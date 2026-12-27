@@ -8,7 +8,7 @@ export function Reveal({
   children,
   delay = 0,
   className,
-  y = 32,
+  y = 24,
 }: {
   children: React.ReactNode;
   delay?: number;
@@ -20,8 +20,8 @@ export function Reveal({
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10% 0px" }}
-      transition={{ delay, duration: 1.1 }}
+      viewport={{ once: true, margin: "0px 0px -4% 0px" }}
+      transition={{ delay, duration: 0.7 }}
     >
       {children}
     </m.div>

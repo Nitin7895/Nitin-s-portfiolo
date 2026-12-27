@@ -241,7 +241,12 @@ export const about = {
     "I'm Nitin, a full-stack developer based in Gurgaon, India. I build custom web apps, AI voice agents, business automations and websites for businesses that want something that works, not a template.",
     "You deal with me directly, with no agency layers. I write short updates, show working software early and hand over all the code and workflows to your own accounts.",
   ],
-  portrait: "/portrait.jpg",
+  facts: [
+    { label: "Based in", value: "Gurgaon, India" },
+    { label: "Working style", value: "Direct, short updates, early previews" },
+    { label: "You keep", value: "All code and workflows" },
+    { label: "Open to", value: "Full-stack and AI automation roles, select freelance work" },
+  ],
 };
 
 export const contact = {

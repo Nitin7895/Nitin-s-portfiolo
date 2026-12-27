@@ -31,7 +31,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       ]);
       if (cancelled) return;
       gsap.registerPlugin(ScrollTrigger);
-      const lenis = new Lenis({ duration: 1.15, easing: (t: number) => 1 - Math.pow(1 - t, 4) });
+      const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1 });
       lenis.on("scroll", ScrollTrigger.update);
       const tick = (t: number) => lenis.raf(t * 1000);
       gsap.ticker.add(tick);
@@ -54,7 +54,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
         lenis.destroy();
       };
     };
-    // Start on first interaction (or after 5s) so it never competes with page load.
+    // Start on first interaction, or shortly after load, so it never competes with first paint.
     const evs = ["pointermove", "scroll", "keydown", "touchstart"] as const;
     const go = () => {
       evs.forEach((e) => window.removeEventListener(e, go));
@@ -62,7 +62,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       void start();
     };
     evs.forEach((e) => window.addEventListener(e, go, { passive: true, once: true }));
-    const timer = setTimeout(go, 5000);
+    const timer = setTimeout(go, 1800);
     return () => {
       evs.forEach((e) => window.removeEventListener(e, go));
       clearTimeout(timer);

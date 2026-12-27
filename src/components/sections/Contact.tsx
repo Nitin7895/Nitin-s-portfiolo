@@ -42,7 +42,7 @@ export default function Contact() {
           <Reveal className="col-span-12 space-y-8 md:col-span-5">
             <div>
               <p className="label mb-2">Email</p>
-              <button onClick={copy} data-cursor className="display text-left text-[clamp(1.4rem,2.4vw,2.2rem)] link-u break-all">
+              <button onClick={copy} data-cursor className="display text-left text-[clamp(1.4rem,2.4vw,2.2rem)] link-u break-all py-1">
                 {site.email}
               </button>
               <p className="mt-2 text-sm text-muted">Click to copy.</p>

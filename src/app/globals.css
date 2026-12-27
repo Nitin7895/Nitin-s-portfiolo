@@ -102,7 +102,7 @@ body {
 }
 .num {
   font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(5rem, 14vw, 13rem);
+  font-size: clamp(3.5rem, 14vw, 13rem);
   line-height: 0.8;
   letter-spacing: -0.05em;
   color: transparent;
@@ -114,7 +114,7 @@ body {
   border-top: 1px solid var(--line);
 }
 .section {
-  padding-block: clamp(6rem, 14vw, 12rem);
+  padding-block: clamp(4.5rem, 14vw, 12rem);
   position: relative;
 }
 
@@ -300,4 +300,65 @@ body {
 [data-theme="dark"] .icon-moon,
 [data-theme="light"] .icon-sun {
   display: none;
+}
+
+/* Selected work: vertical stack by default, pinned horizontal rail on large, tall screens */
+.work-root {
+  padding-block: clamp(4.5rem, 14vw, 12rem) 0;
+}
+.work-track {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+.work-card {
+  display: grid;
+  gap: 1.75rem;
+  padding: 1rem 1rem 1.5rem;
+}
+.work-progress {
+  display: none;
+}
+@media (min-width: 768px) {
+  .work-card {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    padding: 1.5rem;
+  }
+}
+@media (min-width: 1024px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  .work-root {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100vh;
+    height: 100svh;
+    padding-block: 5.5rem 2rem;
+    overflow: hidden;
+  }
+  .work-root > .wrap {
+    flex: none;
+  }
+  .work-track {
+    flex: 1;
+    min-height: 0;
+    max-height: 38rem;
+    flex-direction: row;
+    width: max-content;
+    padding-inline: max(4vw, calc((100vw - 1440px) / 2 + 4rem));
+    will-change: transform;
+  }
+  .work-card {
+    width: min(76vw, 1180px);
+    height: 100%;
+    flex: none;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .work-visual {
+    min-height: 0;
+  }
+  .work-progress {
+    display: block;
+  }
 }

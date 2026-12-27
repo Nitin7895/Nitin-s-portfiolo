@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { projects, getProject } from "../../../../content/projects";
 import { isTodo } from "../../../../content/site";
 import { T } from "@/components/ui/Todo";
-import { DeviceFrame } from "@/components/ui/DeviceFrame";
+import { ProjectVisual } from "@/components/ui/ProjectVisual";
 import { WorkflowDiagram } from "@/components/ui/WorkflowDiagram";
 import { VideoPlayer } from "@/components/ui/VideoPlayer";
 import { Reveal } from "@/components/ui/Motion";
@@ -54,14 +54,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <T>{p.outcome}</T>
         </p>
 
-        {p.screenshots && (
-          <div className="mt-20">
-            <DeviceFrame label={p.name} withheld={p.withheld} />
-            <p className="mt-10 text-center text-sm">
-              <T>{p.screenshots}</T>
-            </p>
-          </div>
-        )}
+        <ProjectVisual project={p} className="mt-16 min-h-[26rem]" />
 
         <div className="mt-24">
           {rows.map(([k, v]) => (

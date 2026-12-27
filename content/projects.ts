@@ -2,6 +2,12 @@ import { todo } from "./site";
 
 export type Video = { src: string; poster: string; captions: string };
 
+export type Stat = { heading: string; unit: string; note: string } & (
+  | { type: "compare"; before: number; after: number }
+  | { type: "count"; value: string }
+  | { type: "reduce"; percent: number }
+);
+
 export type Project = {
   slug: string;
   n: string;
@@ -17,7 +23,7 @@ export type Project = {
   result: string;
   link?: string;
   video?: Video;
-  screenshots?: string;
+  stat: Stat;
   diagram?: { label: string; sub: string }[];
 };
 
@@ -41,7 +47,7 @@ export const projects: Project[] = [
     result: "4 → 19 bookings a month. Live 5 days after the concept.",
     link: todo("add the Rise Catalyst live URL"),
     video: videos.tamada,
-    screenshots: todo("add real screenshots of the site"),
+    stat: { type: "compare", before: 4, after: 19, heading: "Bookings per month", unit: "4 → 19 bookings a month", note: "Live in 5 days" },
   },
   {
     slug: "service-business",
@@ -57,7 +63,7 @@ export const projects: Project[] = [
     built: "A clean, well organised website with streamlined lead capture so potential clients can get in touch easily.",
     result: "15+ customers acquired in the first two months. Live in 4 days.",
     video: videos.service,
-    screenshots: todo("add redacted screenshots if the client allows"),
+    stat: { type: "count", value: "15+", heading: "New customers", unit: "In the first two months", note: "Live in 4 days" },
   },
   {
     slug: "cold-email-follow-up",
@@ -71,6 +77,7 @@ export const projects: Project[] = [
     approach: "Track what each lead does, tag them by engagement, and trigger the next follow-up automatically.",
     built: "A Gmail automation on n8n and Claude that tracks opens, clicks and replies, tags leads and fires smart follow-ups. Lesson learned: hidden tracking spans survive Gmail but not corporate gateways, so it needs opaque IDs and idempotency logs.",
     result: "Manual follow-up time reduced by 70%.",
+    stat: { type: "reduce", percent: 70, heading: "Manual follow-up time", unit: "Less time spent following up", note: "n8n + Claude" },
     diagram: [
       { label: "Gmail", sub: "opens · clicks · replies" },
       { label: "n8n workflow", sub: "track + route" },

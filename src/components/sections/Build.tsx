@@ -30,7 +30,7 @@ export default function Build() {
                       </li>
                     ))}
                   </ul>
-                  <a href={c.example} className="link-u mt-8 inline-block text-sm text-accent">
+                  <a href={c.example} className="link-u mt-6 inline-block py-2 text-sm text-accent">
                     See an example →
                   </a>
                 </div>
